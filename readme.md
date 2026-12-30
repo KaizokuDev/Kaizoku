@@ -7,7 +7,7 @@
   <img src="logo.png" width="36" height="36" alt="" /> Kaizoku
 </h1>
 
-Temporary rooting software for the Meta Quest 3/S, written in Smali and Java. Kaizoku provides a collection of tweaks and features that give you greater control over your headset.
+Temporary rooting software for the Meta Quest 3/S, written in Java. Kaizoku provides a collection of tweaks and features that give you greater control over your headset.
 
 Root access is temporary and will be removed when the headset restarts. Rerooting through the app is required after every reboot.
 
