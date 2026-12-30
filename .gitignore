@@ -1,0 +1,12 @@
+.gradle/
+build/
+.idea/
+local.properties
+*.iml
+.DS_Store
+captures/
+out/
+/build-tools/smali-tree/build/
+/build-tools/smali-tree/dist/
+*.apk
+!build-tools/**/*.apk

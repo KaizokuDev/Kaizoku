@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.kaizo.lol'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.kaizo.lol'
+        minSdk 29
+        targetSdk 34
+        versionCode 15
+        versionName '1.14'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        kaizoku {
+            storeFile file('../build-tools/kaizoku.keystore')
+            storePassword 'kaizoku123'
+            keyAlias 'kaizoku'
+            keyPassword 'kaizoku123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.kaizoku
+        }
+        debug {
+            signingConfig signingConfigs.kaizoku
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
+        resources {
+            excludes += ['assets/vault/**/*.vlt', 'assets/vault/pvm.bin']
+        }
+    }
+
+    aaptOptions {
+        noCompress 'vlt', 'bin'
+    }
+}
+
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.20'
+    // WADB (wireless-debugging pairing/connect). Confirm the exact coordinates/version
+    // against the library you built the original groot APK with before first build.
+    implementation 'com.github.trinadhthatakula:wadb:1.0.0'
+}
